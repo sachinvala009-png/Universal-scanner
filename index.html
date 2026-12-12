@@ -1,1 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Upgrade Notice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col">
 
+    <!-- TOP HEADER BAR -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <span class="text-sm font-bold text-slate-900 truncate">Service Update</span>
+
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">
+                App Live
+            </span>
+        </div>
+    </header>
+
+    <!-- PRE-LOGIN UPGRADE NOTICE (Shown Immediately Before Login for All Visitors) -->
+    <main id="pre-login-upgrade-screen" class="max-w-3xl w-full mx-auto px-4 py-6 sm:py-10 flex-1">
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-8 space-y-6">
+
+            <!-- Top App Summary Block -->
+            <div class="pb-5 border-b border-slate-100 space-y-2">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                    Upgraded to Mobile App
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug">
+                    This web version has upgraded to our <span class="text-[#1d4ed8]">new mobile app</span>
+                </h1>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    We’ve moved your daily workflow into a faster, smoother mobile app experience. Open the official download page below to install the app directly on your device.
+                </p>
+            </div>
+
+            <!-- Eye-Catching Red Highlighted Device Notice (English + Hindi) -->
+            <div class="bg-red-50 border-2 border-red-400 border-l-4 border-l-red-600 rounded-xl p-4 flex items-start gap-3 shadow-sm">
+                <span class="text-red-600 text-lg leading-none mt-0.5 shrink-0">🚨</span>
+                <div class="space-y-2.5 text-xs sm:text-sm text-red-950 font-medium leading-relaxed">
+                    <p>
+                        <strong class="text-red-800 uppercase tracking-wide">Important Device Notice:</strong> Kindly download the app only onto the specific device you intend to use for support purposes, as switching to another device will require a <strong class="text-red-800 underline">12-hour waiting period</strong> before you can log in.
+                    </p>
+                    <p class="pt-2 border-t border-red-200/80">
+                        <strong class="text-red-800">ज़रूरी डिवाइस सूचना:</strong> कृपया ऐप को केवल उसी डिवाइस में डाउनलोड करें जिसका इस्तेमाल आप सपोर्ट के लिए करना चाहते हैं, क्योंकि किसी दूसरे डिवाइस पर स्विच करने पर लॉगिन करने से पहले <strong class="text-red-800 underline">12 घंटे की प्रतीक्षा अवधि</strong> पूरी करनी होगी।
+                    </p>
+                </div>
+            </div>
+
+            <!-- Primary Download Page CTA & Direct Link Box -->
+            <div class="space-y-3">
+                <a
+                    href="https://barcode-manager-site.pages.dev/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1d4ed8] hover:bg-blue-800 active:scale-[0.99] text-white font-semibold text-sm px-6 py-3 rounded-lg shadow-sm transition"
+                >
+                    <span>⬇️ Open Official App Download Page</span>
+                </a>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
+                    <div class="text-slate-600 truncate">
+                        Download Link: <a href="https://barcode-manager-site.pages.dev/" target="_blank" rel="noopener noreferrer" class="font-mono text-slate-900 font-semibold hover:underline">barcode-manager-site.pages.dev</a>
+                    </div>
+                    <button
+                        type="button"
+                        onclick="copyLink(this)"
+                        class="text-[#1d4ed8] font-semibold hover:underline shrink-0"
+                    >
+                        Copy Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- How to Get the App -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-2">
+                <p class="text-xs font-bold text-slate-800 uppercase tracking-wide">How to switch to the app</p>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    1. Tap <strong>Open Official App Download Page</strong> above.<br>
+                    2. Tap <strong>Install</strong> on the download page to get the Android app.<br>
+                    3. Install and sign in on your primary work device.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 bg-white py-4 px-4 text-center text-xs text-slate-500">
+        Need help installing? WhatsApp Support: <a href="https://wa.me/916352213662" target="_blank" rel="noopener noreferrer" class="text-slate-700 font-medium hover:underline">+91 63522 13662</a>
+    </footer>
+
+    <script>
+        function copyLink(btn) {
+            navigator.clipboard.writeText('https://barcode-manager-site.pages.dev/').then(() => {
+                const prev = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = prev; }, 1800);
+            });
+        }
+    </script>
+</body>
+</html>
